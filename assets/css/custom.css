@@ -306,3 +306,302 @@
     transform: none;
   }
 }
+
+/* ============================================================
+   Photo gallery: contact sheet + lightbox – see
+   layouts/partials/photo-gallery.html
+   Everything is scoped under .photo-gallery so nothing leaks
+   into the rest of the site.
+   ============================================================ */
+
+.photo-gallery {
+  margin: 3rem auto;
+}
+
+.photo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-gallery-item {
+  margin: 0;
+}
+
+.photo-gallery-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: rgba(var(--color-neutral-100), 1);
+}
+
+.dark .photo-gallery-link {
+  background-color: rgba(var(--color-neutral-800), 1);
+}
+
+.photo-gallery-link:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: 2px;
+}
+
+.dark .photo-gallery-link:focus-visible {
+  outline-color: rgb(var(--color-primary-400));
+}
+
+.photo-gallery-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  object-fit: cover;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease;
+}
+
+.photo-gallery-link:hover .photo-gallery-img,
+.photo-gallery-link:focus-visible .photo-gallery-img {
+  transform: scale(1.04);
+  opacity: 0.92;
+}
+
+/* ---- Masonry variant: CSS columns, photos keep their own ratio ---- */
+.photo-gallery-masonry .photo-gallery-grid {
+  display: block;
+  columns: 3;
+  column-gap: 0.5rem;
+}
+
+.photo-gallery-masonry .photo-gallery-item {
+  break-inside: avoid;
+  margin-bottom: 0.5rem;
+}
+
+.photo-gallery-masonry .photo-gallery-img {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+/* ---- Lightbox ---- */
+
+/* Full-viewport <dialog>. Only [open] may set display, otherwise closed
+   dialogs would stay visible: the UA rule that hides them is weaker. */
+.photo-gallery-dialog {
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: #fff;
+}
+
+.photo-gallery-dialog[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-gallery-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.92);
+}
+
+.photo-gallery-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 4rem;
+}
+
+.photo-gallery-full {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 0.25rem;
+  object-fit: contain;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.photo-gallery-caption {
+  max-width: 60ch;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.photo-gallery-caption:empty {
+  display: none;
+}
+
+/* Round controls, readable on top of bright photos (as in the carousel) */
+.photo-gallery-nav,
+.photo-gallery-close {
+  position: absolute;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.photo-gallery-nav:hover,
+.photo-gallery-close:hover {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.photo-gallery-nav:focus-visible,
+.photo-gallery-close:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-400));
+  outline-offset: 2px;
+}
+
+.photo-gallery-prev::before {
+  content: "\2039";
+}
+
+.photo-gallery-next::before {
+  content: "\203A";
+}
+
+.photo-gallery-prev,
+.photo-gallery-next {
+  top: 50%;
+  margin-top: -1.25rem;
+}
+
+.photo-gallery-prev {
+  left: 1rem;
+}
+
+.photo-gallery-next {
+  right: 1rem;
+}
+
+.photo-gallery-close {
+  top: 1rem;
+  right: 1rem;
+}
+
+.photo-gallery-counter {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.25rem;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.photo-gallery-original {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  opacity: 0.75;
+}
+
+.photo-gallery-original:hover {
+  opacity: 1;
+}
+
+.photo-gallery-original:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-400));
+  outline-offset: 2px;
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 768px) {
+  .photo-gallery {
+    margin: 2rem auto;
+  }
+
+  .photo-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.35rem;
+  }
+
+  .photo-gallery-masonry .photo-gallery-grid {
+    columns: 2;
+  }
+
+  .photo-gallery-figure {
+    padding: 0 0.75rem;
+  }
+
+  .photo-gallery-full {
+    max-height: 70vh;
+  }
+
+  .photo-gallery-nav,
+  .photo-gallery-close {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+  }
+
+  .photo-gallery-prev,
+  .photo-gallery-next {
+    margin-top: -1rem;
+  }
+
+  .photo-gallery-prev {
+    left: 0.25rem;
+  }
+
+  .photo-gallery-next {
+    right: 0.25rem;
+  }
+
+  .photo-gallery-close {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .photo-gallery-counter {
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+}
+
+/* ---- Respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .photo-gallery-nav,
+  .photo-gallery-close {
+    transition: none;
+  }
+
+  .photo-gallery-img {
+    transition: none;
+  }
+
+  .photo-gallery-link:hover .photo-gallery-img,
+  .photo-gallery-link:focus-visible .photo-gallery-img {
+    transform: none;
+  }
+}

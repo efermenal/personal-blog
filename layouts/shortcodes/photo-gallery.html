@@ -1,0 +1,12 @@
+{{- $key := .Get "key" | default "" -}}
+{{- $images := slice -}}
+{{- with $key -}}
+  {{- $images = index $.Page.Params . -}}
+{{- else -}}
+  {{- $images = .Page.Params.gallery | default .Page.Params.carousel -}}
+{{- end -}}
+{{- partial "photo-gallery.html" (dict
+  "page" .Page
+  "images" $images
+  "layout" (.Get "layout"))
+-}}
