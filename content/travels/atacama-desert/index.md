@@ -6,41 +6,17 @@ tags: ["Chile", "Atacama", "Desert", "Travel"]
 showDateUpdated: true
 carousel:
   - src: "images/lagoonsAnFlamingos.jpg"
-    alt: ""
-    caption: ""
   - src: "images/lagoonsAnFlamingos2.jpg"
-    alt: ""
-    caption: ""
   - src: "images/tatyoGeyser.jpg"
-    alt: ""
-    caption: ""
   - src: "images/valleDeLaLuna.jpg"
-    alt: ""
-    caption: ""
   - src: "images/underStars.jpg"
-    alt: ""
-    caption: ""
   - src: "images/town.jpg"
-    alt: ""
-    caption: ""
   - src: "images/redSunset.jpg"
-    alt: ""
-    caption: ""
   - src: "images/desert.jpg"
-    alt: ""
-    caption: ""
   - src: "images/lagoon.jpg"
-    alt: ""
-    caption: ""
   - src: "images/tatyoGeyser2.jpg"
-    alt: ""
-    caption: ""
   - src: "images/tatyoGeyser3.jpg"
-    alt: ""
-    caption: ""
   - src: "images/tatyoGeyser4.jpg"
-    alt: ""
-    caption: ""    
 ---
 
 Silence. That's the first thing you notice in the Atacama.  
@@ -161,4 +137,4 @@ according to the guide.
 
 ---
 
-{{< carousel >}}
+{{< photo-gallery layout="masonry" >}}
