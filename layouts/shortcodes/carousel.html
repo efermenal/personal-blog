@@ -1,1 +1,5 @@
-{{ partial "carousel.html" (dict "images" .Page.Params.carousel) }}
+{{ partial "carousel.html" (dict
+  "page" .Page
+  "images" .Page.Params.carousel
+  "theme" (.Get "theme"))
+}}

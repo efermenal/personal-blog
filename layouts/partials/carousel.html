@@ -1,148 +1,336 @@
-<!-- ✅ Swiper CSS and JS (load once per page) -->
-<link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{{- /*
+  Themed image carousel (Swiper 11).
 
-<style>
-  /* 🎨 Carousel layout */
-  .mySwiper {
-    width: 100%;
-    max-width: 1000px;
-    margin: 3rem auto;
-  }
+  Context: dict
+    page   – the page holding the image resources (required for image processing)
+    images – slice of maps from front matter, e.g.
+             - src: "images/carousel/photo.jpg"
+               alt: "Text description of the photo"
+               caption: "Short caption shown over the photo"
+               theme: "The Walls"
+    theme  – optional theme filter; when set only that theme is rendered
+             and the filter chips are hidden
 
-  .swiper-slide {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 500px;
-    overflow: hidden;
-    background-color: #0d0d0d; /* subtle frame for portrait images */
-    border-radius: 1rem;
-  }
+  All slides are processed through Hugo's image pipeline (WebP, 660/1024w
+  srcset, 160x120 / 320x240 thumbs) with lazy loading. Everything is scoped
+  under `.carousel-block` (styles live in assets/css/custom.css).
+*/ -}}
 
-  .swiper-slide figure {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+{{- $page := .page -}}
+{{- $images := .images | default (slice) -}}
+{{- $themeFilter := .theme | default "" -}}
 
-  .swiper-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 1rem;
-    transition: transform 0.5s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  }
+{{- /* Theme discovery, in order of first appearance */ -}}
+{{- $themes := slice -}}
+{{- range $images -}}
+  {{- with .theme -}}{{- $themes = $themes | append . -}}{{- end -}}
+{{- end -}}
+{{- $themes = $themes | uniq -}}
 
-  /* Portrait images appear centered with full height */
-  .swiper-slide img.portrait {
-    width: auto;
-    height: 100%;
-    object-fit: contain;
-    background-color: #0d0d0d;
-  }
+{{- /* Build slide data (also used by the filter script) */ -}}
+{{- $slides := slice -}}
+{{- range $images -}}
+  {{- $src := .src -}}
+  {{- $alt := .alt | default "" -}}
+  {{- $caption := .caption | default "" -}}
+  {{- $theme := .theme | default "" -}}
 
-  .swiper-slide img:hover {
-    transform: scale(1.03);
-  }
+  {{- $img := "" -}}
+  {{- with $page -}}
+    {{- $img = .Resources.GetMatch $src -}}
+    {{- if not $img -}}
+      {{- $img = .Resources.GetMatch (printf "images/%s" $src) -}}
+    {{- end -}}
+  {{- end -}}
 
-  figcaption {
-    text-align: center;
-    font-style: italic;
-    color: #aaa;
-    font-size: 0.9rem;
-    margin-top: 0.75rem;
-  }
+  {{- $fallback := $src -}}
+  {{- $srcset := "" -}}
+  {{- $width := "" -}}
+  {{- $height := "" -}}
+  {{- $thumb := "" -}}
+  {{- $thumbset := "" -}}
+  {{- $portrait := false -}}
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .swiper-slide {
-      height: 340px;
-    }
-  }
-</style>
+  {{- if $img -}}
+    {{- $portrait = lt $img.Width $img.Height -}}
 
-<!-- Carousel structure -->
-<div class="swiper mySwiper">
-  <div class="swiper-wrapper">
-    {{ $page := .Page }}
-    {{ range .images }}
-      {{ $img := $page.Resources.GetMatch .src }}
-      {{ if not $img }}
-        {{ $img = $page.Resources.GetMatch (printf "images/%s" .src) }}
-      {{ end }}
+    {{- /* Downscale once from the (often huge) original, then derive every
+           other variant from that WebP copy. Re-encoding from the original for
+           each size would decode a multi-megapixel JPEG over and over. */ -}}
+    {{- $large := $img -}}
+    {{- if gt $img.Width 1024 -}}
+      {{- $large = $img.Resize "1024x webp q82" -}}
+    {{- end -}}
+    {{- $small := $large.Resize "660x webp q80" -}}
 
-      {{ $orientation := "" }}
-      {{ if $img }}
-        {{ $ratio := div $img.Width $img.Height }}
-        {{ if gt $ratio 1.1 }}
-          {{ $orientation = "landscape" }}
-        {{ else }}
-          {{ $orientation = "portrait" }}
-        {{ end }}
-      {{ end }}
+    {{- $fallback = $small.RelPermalink -}}
+    {{- $width = $small.Width -}}
+    {{- $height = $small.Height -}}
+    {{- $srcset = printf "%s %dw, %s %dw" $small.RelPermalink $small.Width $large.RelPermalink $large.Width -}}
 
-      <div class="swiper-slide">
-        <figure>
-          {{ if $img }}
+    {{- $t1 := $large.Fill "160x120 webp q70" -}}
+    {{- $t2 := $large.Fill "320x240 webp q70" -}}
+    {{- $thumb = $t1.RelPermalink -}}
+    {{- $thumbset = printf "%s 160w, %s 320w" $t1.RelPermalink $t2.RelPermalink -}}
+  {{- end -}}
+
+  {{- $slides = $slides | append (dict
+        "src" $fallback
+        "srcset" $srcset
+        "w" $width
+        "h" $height
+        "alt" $alt
+        "caption" $caption
+        "theme" $theme
+        "portrait" $portrait
+        "thumb" $thumb
+        "thumbset" $thumbset) -}}
+{{- end -}}
+
+{{- with $themeFilter -}}
+  {{- $slides = where $slides "theme" . -}}
+{{- end -}}
+
+
+{{- /* Swiper 11 assets – loaded once per page */ -}}
+{{- $assets := true -}}
+{{- with $page -}}
+  {{- if .Store.Get "swiperAssets" -}}
+    {{- $assets = false -}}
+  {{- else -}}
+    {{- .Store.Set "swiperAssets" true -}}
+  {{- end -}}
+{{- end -}}
+{{- if $assets }}
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{{- end }}
+
+{{- /* Filter chips: only when there is more than one theme to pick from */ -}}
+{{- $chips := and (not $themeFilter) (gt (len $themes) 1) -}}
+
+<div class="carousel-block" data-carousel>
+  {{- if $chips }}
+    <div class="carousel-chips" role="group" aria-label="Filter photos by theme">
+      <button type="button" class="carousel-chip is-active" data-theme="" aria-pressed="true">All</button>
+      {{- range $themes }}
+        <button type="button" class="carousel-chip" data-theme="{{ . }}" aria-pressed="false">{{ . }}</button>
+      {{- end }}
+    </div>
+  {{- end }}
+
+  <div class="swiper carousel-main">
+    <div class="swiper-wrapper">
+      {{- range $slides }}
+        <div class="swiper-slide">
+          <figure>
             <img
-              src="{{ $img.RelPermalink }}"
+              src="{{ .src }}"
+              {{- with .srcset }}
+                srcset="{{ . }}"
+                sizes="(min-width: 1024px) 480px, 100vw"
+              {{- end }}
               alt="{{ .alt }}"
-              class="{{ $orientation }}"
+              {{- with .w }} width="{{ . }}"{{ end }}
+              {{- with .h }} height="{{ . }}"{{ end }}
+              {{- if .portrait }} class="slide-img portrait"
+              {{- else }} class="slide-img"{{ end }}
+              loading="lazy"
+              decoding="async"
             />
-          {{ else }}
-            <img src="{{ .src }}" alt="{{ .alt }}" />
-          {{ end }}
-        </figure>
-      </div>
-    {{ end }}
+            {{- with .caption }}
+              <figcaption>{{ . }}</figcaption>
+            {{- end }}
+          </figure>
+        </div>
+      {{- end }}
+    </div>
+    <button type="button" class="swiper-button-prev" aria-label="Previous photo"></button>
+    <button type="button" class="swiper-button-next" aria-label="Next photo"></button>
   </div>
 
-  <div class="swiper-pagination mt-4"></div>
-  <div class="swiper-button-prev"></div>
-  <div class="swiper-button-next"></div>
+  <div class="swiper-pagination"></div>
+
+  <div class="swiper carousel-thumbs" aria-hidden="true">
+    <div class="swiper-wrapper">
+      {{- range $slides }}
+        <div class="swiper-slide">
+          <img
+            src="{{ .thumb | default .src }}"
+            {{- with .thumbset }}
+              srcset="{{ . }}"
+              sizes="160px"
+            {{- end }}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      {{- end }}
+    </div>
+  </div>
+
+  {{- /* Slide data for the theme filter. It lives in an attribute (HTML-escaped
+         by the template engine) so it can never be read as markup or script. */ -}}
+  <div class="carousel-data" data-slides="{{ $slides | jsonify }}" hidden></div>
 </div>
 
-<!-- Swiper initialization -->
+<!-- Swiper initialization (theme filter, thumbnails, captions) -->
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    new Swiper(".mySwiper", {
-      spaceBetween: 20,
-      slidesPerView: 2,
-      loop: true,
-      effect: "coverflow",
-      /* effect: "fade", this causes only one photo to be shown at once */
-      coverflowEffect: {
-        rotate: 20,
-        stretch: 0,
-        depth: 200,
-        modifier: 1,
-        slideShadows: true
-      },
-      pagination: {
-        el: ".swiper-pagination",
-        clickable: true,
-      },
-      navigation: {
-        nextEl: ".swiper-button-next",
-        prevEl: ".swiper-button-prev",
-      },
-      autoplay: {
-        delay: 4500,
-        disableOnInteraction: false,
-      },
-      fadeEffect: { crossFade: true },
-      breakpoints: {
-        1024: { slidesPerView: 2 },
-      },
-    });
-  });
+  (function () {
+    "use strict";
+
+    function buildSlide(d) {
+      var slide = document.createElement("div");
+      slide.className = "swiper-slide";
+      var fig = document.createElement("figure");
+      var img = document.createElement("img");
+      img.src = d.src;
+      if (d.srcset) {
+        img.srcset = d.srcset;
+        img.sizes = "(min-width: 1024px) 480px, 100vw";
+      }
+      if (d.w) img.width = d.w;
+      if (d.h) img.height = d.h;
+      img.alt = d.alt || "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.className = d.portrait ? "slide-img portrait" : "slide-img";
+      fig.appendChild(img);
+      if (d.caption) {
+        var cap = document.createElement("figcaption");
+        cap.textContent = d.caption;
+        fig.appendChild(cap);
+      }
+      slide.appendChild(fig);
+      return slide;
+    }
+
+    function buildThumb(d) {
+      var slide = document.createElement("div");
+      slide.className = "swiper-slide";
+      var img = document.createElement("img");
+      img.src = d.thumb || d.src;
+      if (d.thumbset) {
+        img.srcset = d.thumbset;
+        img.sizes = "160px";
+      }
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      slide.appendChild(img);
+      return slide;
+    }
+
+    function initCarousel(block) {
+      if (block.dataset.carouselReady) return;
+      var dataEl = block.querySelector(".carousel-data");
+      if (!dataEl || typeof Swiper === "undefined") return;
+
+      var data = [];
+      try {
+        data = JSON.parse(dataEl.getAttribute("data-slides") || "[]");
+      } catch (e) {
+        return;
+      }
+      if (!data.length) return;
+      block.dataset.carouselReady = "1";
+
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var mainEl = block.querySelector(".carousel-main");
+      var thumbsEl = block.querySelector(".carousel-thumbs");
+      var paginationEl = block.querySelector(".swiper-pagination");
+      var chips = block.querySelectorAll(".carousel-chip");
+      var mainSwiper = null;
+      var thumbsSwiper = null;
+
+      function render(theme) {
+        var list = theme
+          ? data.filter(function (d) { return d.theme === theme; })
+          : data;
+        if (!list.length) return;
+
+        if (mainSwiper) { mainSwiper.destroy(true, true); mainSwiper = null; }
+        if (thumbsSwiper) { thumbsSwiper.destroy(true, true); thumbsSwiper = null; }
+
+        var mainWrapper = mainEl.querySelector(".swiper-wrapper");
+        var thumbWrapper = thumbsEl.querySelector(".swiper-wrapper");
+        mainWrapper.innerHTML = "";
+        thumbWrapper.innerHTML = "";
+        list.forEach(function (d) { mainWrapper.appendChild(buildSlide(d)); });
+        list.forEach(function (d) { thumbWrapper.appendChild(buildThumb(d)); });
+
+        thumbsEl.style.display = list.length > 1 ? "" : "none";
+
+        thumbsSwiper = new Swiper(thumbsEl, {
+          slidesPerView: 4,
+          spaceBetween: 8,
+          watchSlidesProgress: true,
+          slideToClickedSlide: true,
+          breakpoints: {
+            640: { slidesPerView: 6 },
+            1024: { slidesPerView: 8 }
+          }
+        });
+
+        mainSwiper = new Swiper(mainEl, {
+          spaceBetween: 16,
+          slidesPerView: 1,
+          rewind: true,
+          effect: reduce ? "slide" : "coverflow",
+          coverflowEffect: {
+            rotate: 20,
+            stretch: 0,
+            depth: 180,
+            modifier: 1,
+            slideShadows: false
+          },
+          thumbs: { swiper: thumbsSwiper },
+          pagination: { el: paginationEl, clickable: true },
+          navigation: {
+            nextEl: mainEl.querySelector(".swiper-button-next"),
+            prevEl: mainEl.querySelector(".swiper-button-prev")
+          },
+          keyboard: { enabled: true },
+          a11y: { enabled: true },
+          autoplay: reduce
+            ? false
+            : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+          breakpoints: {
+            1024: { slidesPerView: 2, spaceBetween: 20 }
+          }
+        });
+      }
+
+      Array.prototype.forEach.call(chips, function (chip) {
+        chip.addEventListener("click", function () {
+          Array.prototype.forEach.call(chips, function (c) {
+            c.classList.remove("is-active");
+            c.setAttribute("aria-pressed", "false");
+          });
+          chip.classList.add("is-active");
+          chip.setAttribute("aria-pressed", "true");
+          render(chip.getAttribute("data-theme") || "");
+        });
+      });
+
+      render("");
+    }
+
+    function boot() {
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-carousel]"),
+        initCarousel
+      );
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+  })();
 </script>

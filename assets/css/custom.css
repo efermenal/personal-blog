@@ -56,3 +56,253 @@
   content: "”";
   margin-right: -0.35em;  /* hangs outside */
 }
+
+/* ============================================================
+   Themed image carousel – see layouts/partials/carousel.html
+   Everything is scoped under .carousel-block so nothing leaks
+   into the rest of the site. Colours follow the colour scheme
+   variables (they flip with dark mode).
+   ============================================================ */
+
+.carousel-block {
+  width: 100%;
+  max-width: 1000px;
+  margin: 3rem auto;
+  --swiper-theme-color: rgb(var(--color-primary-500));
+}
+
+.dark .carousel-block {
+  --swiper-theme-color: rgb(var(--color-primary-400));
+}
+
+/* ---- Theme filter chips ---- */
+.carousel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.carousel-chip {
+  appearance: none;
+  border: 1px solid rgba(var(--color-neutral-300), 1);
+  background-color: transparent;
+  color: rgba(var(--color-neutral-600), 1);
+  border-radius: 9999px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dark .carousel-chip {
+  border-color: rgba(var(--color-neutral-600), 1);
+  color: rgba(var(--color-neutral-400), 1);
+}
+
+.carousel-chip:hover,
+.carousel-chip:focus-visible {
+  border-color: rgba(var(--color-primary-500), 1);
+  color: rgba(var(--color-primary-600), 1);
+  outline: none;
+}
+
+.carousel-chip.is-active {
+  background-color: rgba(var(--color-primary-500), 1);
+  border-color: transparent;
+  color: #fff;
+}
+
+.dark .carousel-chip.is-active {
+  background-color: rgba(var(--color-primary-400), 1);
+  color: rgba(var(--color-neutral-900), 1);
+}
+
+/* ---- Main slides ---- */
+
+/* Round arrow buttons that stay readable on top of bright photos */
+.carousel-main .swiper-button-prev,
+.carousel-main .swiper-button-next {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border: 0;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  transition: background-color 0.2s ease;
+}
+
+.carousel-main .swiper-button-prev::after,
+.carousel-main .swiper-button-next::after {
+  font-size: 1.1rem;
+}
+
+.carousel-main .swiper-button-prev:hover,
+.carousel-main .swiper-button-next:hover {
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+.carousel-main .swiper-button-prev:focus-visible,
+.carousel-main .swiper-button-next:focus-visible {
+  outline: 2px solid rgb(var(--color-primary-400));
+  outline-offset: 2px;
+}
+
+.carousel-main .swiper-slide {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  overflow: hidden;
+  background-color: rgba(var(--color-neutral-100), 1);
+  border-radius: 1rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.dark .carousel-main .swiper-slide {
+  background-color: rgba(var(--color-neutral-900), 1);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.carousel-main .swiper-slide figure {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.carousel-main .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 1rem;
+  transition: transform 0.6s ease;
+}
+
+.carousel-main .swiper-slide img.portrait {
+  width: auto;
+  object-fit: contain;
+}
+
+.carousel-main .swiper-slide:hover img {
+  transform: scale(1.03);
+}
+
+.carousel-main .swiper-slide figcaption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 2.75rem 1rem 0.9rem;
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72),
+    rgba(0, 0, 0, 0)
+  );
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-style: normal;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  border-end-start-radius: 1rem;
+  border-end-end-radius: 1rem;
+  pointer-events: none;
+}
+
+/* ---- Pagination (lives below the slides, not on top of them) ---- */
+.carousel-block .swiper-pagination {
+  position: static;
+  margin-top: 0.9rem;
+  --swiper-pagination-bullet-size: 8px;
+  --swiper-pagination-bullet-inactive-color: rgb(var(--color-neutral-400));
+  --swiper-pagination-bullet-inactive-opacity: 0.5;
+}
+
+/* ---- Thumbnail strip ---- */
+.carousel-thumbs {
+  margin-top: 0.9rem;
+}
+
+.carousel-thumbs .swiper-slide {
+  height: 64px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: rgba(var(--color-neutral-100), 1);
+  opacity: 0.45;
+  cursor: pointer;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dark .carousel-thumbs .swiper-slide {
+  background-color: rgba(var(--color-neutral-900), 1);
+}
+
+.carousel-thumbs .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+
+.carousel-thumbs .swiper-slide:hover,
+.carousel-thumbs .swiper-slide-thumb-active {
+  opacity: 1;
+}
+
+.carousel-thumbs .swiper-slide-thumb-active {
+  transform: scale(1.04);
+}
+
+/* ---- Small screens ---- */
+@media (max-width: 768px) {
+  .carousel-block {
+    margin: 2rem auto;
+  }
+
+  .carousel-main .swiper-slide {
+    height: 320px;
+  }
+
+  .carousel-main .swiper-slide figcaption {
+    padding: 2rem 0.75rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .carousel-thumbs .swiper-slide {
+    height: 52px;
+  }
+}
+
+/* ---- Respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-main .swiper-slide img,
+  .carousel-thumbs .swiper-slide {
+    transition: none;
+  }
+
+  .carousel-main .swiper-slide:hover img {
+    transform: none;
+  }
+}

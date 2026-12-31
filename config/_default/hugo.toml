@@ -10,6 +10,10 @@ enableRobotsTXT = true
 pagination.pagerSize = 10
 summaryLength = 0
 
+# Building the multi-megapixel photos of a long photo essay on a cold cache can
+# take longer than Hugo's default 30s per-template timeout, so give it headroom.
+timeout = "180s"
+
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
