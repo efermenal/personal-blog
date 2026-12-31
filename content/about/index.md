@@ -20,7 +20,7 @@ I believe there's wisdom in that—and there's something powerful in resisting t
 to be fully known, in holding something back. After all, some parts of us are meant to remain unknown.
 Sadly, a personal blog needs... well, something personal. And so, here I am.
 
-This is my first ever personal blog. Professionaly, I'm a software engineer with over
+This is my first ever personal blog. Professionally, I'm a software engineer with over
 9 years of experience focus on .NET and Android development. I decided to create this site
 to share insights on topics I find interesting and maybe as a way to remind myself how to do
 certain things—and frankly, also because boredom sometimes knocks a little too loudly at my door.
@@ -37,7 +37,7 @@ for ungifted people like me, with no profit involved—and some days, when the w
 shut and I find myself bowed down looking at my hands wondering why, I may, for a brief second
 agree with you. Nevertheless, we all know once you have crossed the Rubicon, there is no way back.
 
-That said, English isn't my native tongue and I ask for your patience if I ocasionally I mistreat the language.
+That said, English isn't my native tongue and I ask for your patience if I occasionally mistreat the language.
 I try to do my best, and I don't have someone to act as my feedback editor.
 
 With that in mind, while I might review famous titles, I'll focus

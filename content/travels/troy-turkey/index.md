@@ -79,7 +79,7 @@ itself into that ancient world. I remember walking around my room, reading aloud
 the muses, and dreaming of such places with nervous movements and half a smile.
 <!--more-->
 
-Now, years laters, those landscapes that only existed in the corner of my imagination finally took shape
+Now, years later, those landscapes that only existed in the corner of my imagination finally took shape
 in the real world, even if only in a partial and fragmented way. In the northwest of Anatolia, half an
 hour south of the Dardanelles, the ground rises creating a low mound which at first glance could be mistaken
 for just another mound on the plain. The locals call it Hisarlik—something like "the place of the fortress".
@@ -107,12 +107,12 @@ the ruined towers and the battles on the plain in front of the sacred city of Tr
 
 {{< figure src="images/carousel/IMG_Troy_layers.jpg" caption="One hill, nine lives." >}}
 
-Archaeologists count nine main settlement layers, from Troy I (around 3000 BC) to Roman Ilion, with several 
+Archaeologists count nine main settlement layers, from Troy I (around 3000 BC) to Roman Ilion, with several
 sub-phases folded inside them. Every city was built on the debris of the one before it, and every
-collapse became the floor of something new. 
+collapse became the floor of something new.
 Walking across the site, it is hard not to feel the weight of all the
 generations who lived on this same little dot of earth — the Bronze Age people, the Greek colonists,
-the Romans, the Byzantine farmers and of course, although, in a fictional sense, the Homeric heroes. 
+the Romans, the Byzantine farmers and of course, although, in a fictional sense, the Homeric heroes.
 History piles up alongside cities, and the tragedies of some served as the foundation upon which others
 began—again and again—until they, too, met their end.
 
@@ -120,7 +120,8 @@ began—again and again—until they, too, met their end.
 Our efforts are like those of the Trojans
 {{< /sidequote >}}
 
-It is inevitable to think of those lines by Cavafy in his poem *Trojans*[^1] — a poet who understood that the most beautiful battles are the ones already lost:
+It is inevitable to think of those lines by Cavafy in his poem *Trojans*[^1] — a poet who understood that
+the most beautiful battles are the ones already lost:
 
 ---
 
@@ -180,7 +181,12 @@ he deserves respect for opening the door to the ancient world and discovering wh
 
 ## Closing Thoughts
 
-For anyone moved by the ancient world—and by Greece in particular—Troy is a mandatory stop at least once in a lifetime—and I already plan to return after visiting Greece. Even if the city was never quite the one in the poem, the poem still stands. Even if there was never a war, the tall walls of the city still prevail. Perhaps most of us cannot indulge our imaginations the way Schliemann did, however we do not need the certainty of facts to appreciate a landscape capable of holding both a ruin and a poem at the same time. After all, the wind keeps sweeping across the plain just as it must have blown over the ships and the sea.
+For anyone moved by the ancient world—and by Greece in particular—Troy is a mandatory stop at least once
+in a lifetime—and I already plan to return after visiting Greece. Even if the city was never quite the one
+in the poem, the poem still stands. Even if there was never a war, the tall walls of the city still prevail.
+Perhaps most of us cannot indulge our imaginations the way Schliemann did, however we do not need the
+certainty of facts to appreciate a landscape capable of holding both a ruin and a poem at the same time.
+After all, the wind keeps sweeping across the plain just as it must have blown over the ships and the sea.
 
 To walk that hill and contemplate the layers of vanished cities is to feel the clarity of Homer's words
 that, as the city, have endure over the time:
@@ -204,6 +210,5 @@ that, as the city, have endure over the time:
 
 {{< carousel >}}
 
-
-[^1]: [Trojans](https://allpoetry.com/Trojans)(1905).
-[^2]: [Tr. Robert Fagles (1990), ll. 171-75](https://wist-info.translate.goog/homer/43262/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc)(1990).
+[^1]: *Trojans* (1905) by C. P. Cavafy — [full text](https://www.poemhunter.com/poem/trojans/).
+[^2]: Tr. Robert Fagles (1990), ll. 171-75 — [full text](https://wist.info/homer/43262/).
