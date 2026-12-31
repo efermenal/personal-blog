@@ -6,30 +6,17 @@ tags: ["Spain", "Córdoba", "Travel"]
 showDateUpdated: true
 carousel:
   - src: "images/carousel/20251019_192325.jpg"
-    caption: ""
   - src: "images/carousel/20251019_192425.jpg"
-    caption: ""
   - src: "images/carousel/20251019_192923.jpg"
-    caption: ""
   - src: "images/carousel/20251019_193254.jpg"
-    caption: ""
   - src: "images/carousel/20251020_110557.jpg"
-    caption: ""
   - src: "images/carousel/20251020_121441.jpg"
-    caption: ""
   - src: "images/carousel/20251020_123342.jpg"
-    caption: ""
   - src: "images/carousel/20251020_133252.jpg"
-    alt: "20251020_133252.jpg"
-    caption: ""
   - src: "images/carousel/20251020_144542.jpg"
-    caption: ""
   - src: "images/carousel/20251021_131443.jpg"
-    caption: ""
   - src: "images/carousel/20251021_135419.jpg"
-    caption: ""
   - src: "images/carousel/IMG_20251117_141700_846.jpg"
-    caption: ""
 ---
 
 Roman roads, Islamic arches, Christian altars. Córdoba holds them all within itself.
