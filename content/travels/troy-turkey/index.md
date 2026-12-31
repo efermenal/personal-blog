@@ -1,7 +1,7 @@
 ---
 title: "Where Heroes Still Whisper — Troy and the Nine Cities"
 date: 2026-12-30
-draft: true
+draft: false
 tags: ["Turkey", "Troy", "Travel"]
 showDateUpdated: true
 showTableOfContents: true
